@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NeuroBloom AI — Mental Resilience Studio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding:110px 6vw 40px; min-height:88vh; justify-content:center;
+  }
+  .hero-content{max-width:820px; position:relative; z-index:1;}
+  .hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem); line-height:1.04; margin-bottom:24px;}
+  .hero h1 em{
+    font-style:italic;
+    background:linear-gradient(120deg, var(--bloom-soft), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    display:inline-block; transition:opacity .3s ease;
+  }
+  .hero p.sub{font-size:1.1rem; color:var(--mist-dim); max-width:600px; margin:0 auto 38px;}
+  .hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:70px;}
+
+  .bloom-stage{width:280px; height:280px; position:relative; margin:0 auto;}
+  @media(min-width:1100px){
+    .hero{flex-direction:row; justify-content:center; align-items:center; gap:70px; text-align:left; max-width:1300px; margin:0 auto; padding:90px 6vw 60px;}
+    .hero-content{max-width:560px;}
+    .hero p.sub{margin:0 0 38px;}
+    .hero-actions{justify-content:flex-start; margin-bottom:0;}
+    .bloom-stage{width:360px; height:360px; flex-shrink:0;}
+    .stat-strip{max-width:1300px; margin:0 auto; justify-content:space-between; padding:60px 6vw 90px;}
+  }
+  .petal{
+    position:absolute; top:50%; left:50%; width:100%; height:100%;
+    border-radius:46% 54% 60% 40% / 55% 45% 55% 45%;
+    transform-origin:center; opacity:0.8;
+    animation:sway 10s ease-in-out infinite;
+    filter:blur(0.3px);
+  }
+  @keyframes sway{
+    0%,100%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1);}
+    50%{transform:translate(-50%,-50%) rotate(calc(var(--r) + 8deg)) scale(1.06);}
+  }
+  .bloom-core{
+    position:absolute; top:50%; left:50%; width:34px; height:34px; border-radius:50%;
+    transform:translate(-50%,-50%); background:radial-gradient(circle, var(--gold), transparent 70%);
+    box-shadow:0 0 40px var(--gold); animation:pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:0.7; transform:translate(-50%,-50%) scale(1);} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.2);}}
+
+  .stat-strip{display:flex; justify-content:center; gap:60px; flex-wrap:wrap; padding:0 6vw 90px;}
+  .stat-strip .stat{text-align:center;}
+  .stat-strip .num{font-family:'Fraunces',serif; font-size:2.4rem; background:linear-gradient(120deg,var(--bloom-soft),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat-strip .lbl{font-size:0.82rem; color:var(--mist-dim); margin-top:4px;}
+
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; max-width:1100px; margin:0 auto;}
+  .feature{padding:34px 28px; transition:transform .3s ease, border-color .3s ease;}
+  .feature:hover{transform:translateY(-6px); border-color:var(--bloom-soft);}
+  .feature .icon{
+    width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem; margin-bottom:18px; background:linear-gradient(135deg, rgba(214,107,166,0.18), rgba(240,194,103,0.14));
+  }
+  .feature h3{font-size:1.1rem; margin-bottom:10px; font-weight:600;}
+  .feature p{font-size:0.9rem; color:var(--mist-dim);}
+
+  .pipeline-preview{max-width:1000px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  @media(max-width:900px){.pipeline-preview{grid-template-columns:1fr 1fr;}}
+  .pstep{padding:24px 18px; text-align:center; position:relative;}
+  .pstep .n{font-family:'Fraunces',serif; color:var(--bloom-soft); font-size:1.3rem; margin-bottom:10px;}
+  .pstep h4{font-size:0.92rem; margin-bottom:6px; font-weight:600;}
+  .pstep p{font-size:0.78rem; color:var(--mist-dim);}
+
+  .cta-band{
+    max-width:1000px; margin:0 auto; padding:70px 6vw; text-align:center;
+    background:linear-gradient(135deg, color-mix(in srgb, var(--bloom) 16%, var(--ink-soft)), var(--ink-soft));
+    border-radius:32px; border:1px solid var(--line);
+  }
+  .cta-band h2{font-size:clamp(1.8rem,3.4vw,2.6rem); margin-bottom:16px;}
+  .cta-band p{color:var(--mist-dim); margin-bottom:30px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 7 7 7 12C7 15 9 17 12 17C15 17 17 15 17 12C17 7 12 2 12 2Z" fill="#D66BA6"/><path d="M12 17V22" stroke="#7BAE97" stroke-width="1.4" stroke-linecap="round"/></svg>
+    NeuroBloom
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="app.html">Journal</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="impact.html">Impact</a>
+    <a href="about.html">Developer</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <button class="cta-btn" onclick="location.href='app.html'">Try it free</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow" style="margin-bottom:20px;">Mental Resilience Studio</p>
+    <h1>Your mind, <em id="rotateWord">understood</em><br>one entry at a time.</h1>
+    <p class="sub">NeuroBloom AI listens, remembers, and responds — a multi-agent AI companion that turns your voice journal into real emotional insight and grounded, CBT-based guidance.</p>
+    <div class="hero-actions">
+      <button class="cta-btn" onclick="location.href='app.html'">Start journaling</button>
+      <button class="cta-outline" onclick="location.href='dashboard.html'">See the dashboard</button>
+    </div>
+    <div class="bloom-stage" id="bloomStage"><div class="bloom-core"></div></div>
+  </div>
+</section>
+
+<div class="stat-strip reveal">
+  <div class="stat"><div class="num">3</div><div class="lbl">Specialized AI agents</div></div>
+  <div class="stat"><div class="num">RAG</div><div class="lbl">Long-term memory retrieval</div></div>
+  <div class="stat"><div class="num">&lt;1s</div><div class="lbl">Groq inference latency</div></div>
+  <div class="stat"><div class="num">100%</div><div class="lbl">Private, on-device journaling</div></div>
+</div>
+
+<section>
+  <p class="eyebrow eyebrow-center">What's inside</p>
+  <h2 class="section-title reveal">Not a chatbot. A whole studio.</h2>
+  <div class="features">
+    <div class="feature glass reveal"><div class="icon">🎙️</div><h3>Voice Journaling</h3><p>Speak freely — your tone and words are transcribed and understood together.</p></div>
+    <div class="feature glass reveal"><div class="icon">🧠</div><h3>Mood &amp; Pattern Memory</h3><p>Past entries are retrieved and compared, so insight builds over weeks, not moments.</p></div>
+    <div class="feature glass reveal"><div class="icon">🌱</div><h3>CBT-Grounded Interventions</h3><p>Suggestions drawn from cognitive behavioral techniques, tailored to your pattern.</p></div>
+    <div class="feature glass reveal"><div class="icon">💬</div><h3>Live Streaming Companion</h3><p>A warm reply streams in word-by-word, straight from the model — not a canned response.</p></div>
+    <div class="feature glass reveal"><div class="icon">🔊</div><h3>Speaks Back</h3><p>Your companion's reply can be read aloud, so support doesn't always require reading.</p></div>
+    <div class="feature glass reveal"><div class="icon">🎨</div><h3>Mood-Reactive Interface</h3><p>The whole page's palette subtly shifts with your detected emotional state, in real time.</p></div>
+    <div class="feature glass reveal"><div class="icon">📖</div><h3>AI-Written Weekly Story</h3><p>A freshly generated narrative connecting your week's entries — never a fixed template.</p></div>
+    <div class="feature glass reveal"><div class="icon">📊</div><h3>Progress Dashboard</h3><p>A visual record of how your emotional baseline is shifting over time.</p></div>
+    <div class="feature glass reveal"><div class="icon">🔒</div><h3>Private by Design</h3><p>Your entries stay yours — encrypted storage, no data resale, ever.</p></div>
+    <div class="feature glass reveal"><div class="icon">🚨</div><h3>Crisis Pathway</h3><p>When it matters more than self-help, NeuroBloom routes you to real support.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow eyebrow-center">Under the hood</p>
+  <h2 class="section-title reveal">Every entry passes through a chain of specialists</h2>
+  <p class="reveal" style="text-align:center; max-width:640px; margin:-30px auto 50px; color:var(--mist-dim); font-size:0.94rem;">
+    In plain terms: you talk or type, the system checks what you've said before, reads how you're feeling right now, spots whether it's a repeating pattern, and hands you one small, concrete thing to try — all in under a few seconds.
+  </p>
+  <div class="pipeline-preview">
+    <div class="pstep glass reveal"><div class="n">01</div><h4>Transcribe</h4><p>Voice → text via speech-to-text</p></div>
+    <div class="pstep glass reveal"><div class="n">02</div><h4>Retrieve</h4><p>Pull relevant past entries (RAG)</p></div>
+    <div class="pstep glass reveal"><div class="n">03</div><h4>Emotion Agent</h4><p>Reads tone of this entry</p></div>
+    <div class="pstep glass reveal"><div class="n">04</div><h4>Pattern Agent</h4><p>Finds recurring themes</p></div>
+    <div class="pstep glass reveal"><div class="n">05</div><h4>Intervention Agent</h4><p>Suggests one CBT step</p></div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <p class="eyebrow eyebrow-center">The bigger picture</p>
+  <h2 class="section-title reveal">Built for a real gap, not a demo reel</h2>
+  <div class="features" style="max-width:1000px; margin-bottom:44px;">
+    <div class="feature glass reveal"><div class="icon">🩺</div><h3>1 in 7 adolescents</h3><p>Face a mental health condition globally, per WHO — most without consistent support.</p></div>
+    <div class="feature glass reveal"><div class="icon">💸</div><h3>₹1,500+ per session</h3><p>Typical cost of private therapy in India — often out of reach for a student's budget.</p></div>
+    <div class="feature glass reveal"><div class="icon">🧭</div><h3>A bridge, not a replacement</h3><p>Designed to complement real therapy and campus counselling, not replace it.</p></div>
+  </div>
+  <div style="text-align:center;">
+    <button class="cta-outline" onclick="location.href='impact.html'">See the full impact case →</button>
+  </div>
+</section>
+
+<section>
+  <div class="cta-band reveal">
+    <h2>Ready to see it think?</h2>
+    <p>Write or speak an entry and watch all three agents respond, live.</p>
+    <button class="cta-btn" onclick="location.href='app.html'">Start journaling</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="app.html">Journal</a><a href="dashboard.html">Dashboard</a><a href="impact.html">Impact</a>
+    <a href="about.html">Developer</a>
+  </div>
+  NeuroBloom AI — built by Sahil. Journal entries are processed by a real multi-agent AI pipeline and saved to your account.
+</footer>
+
+<script src="app.js"></script>
+<script>
+const words = ['understood','remembered','tracked','heard'];
+let wi = 0;
+const rw = document.getElementById('rotateWord');
+setInterval(()=>{
+  wi = (wi+1) % words.length;
+  rw.style.opacity = '0';
+  setTimeout(()=>{ rw.textContent = words[wi]; rw.style.opacity = '1'; }, 300);
+}, 2200);
+
+const stage = document.getElementById('bloomStage');
+const colors = ['#D66BA6','#F0A0CB','#7BAE97','#9CC7B0','#F0C267'];
+for(let i=0;i<7;i++){
+  const p = document.createElement('div');
+  p.className='petal';
+  p.style.setProperty('--r', (i*(360/7))+'deg');
+  p.style.background = colors[i % colors.length];
+  p.style.opacity = 0.5 - i*0.03;
+  p.style.animationDelay = (i*0.35)+'s';
+  const sizePct = 100 - i*7;
+  p.style.width = sizePct+'%';
+  p.style.height = sizePct+'%';
+  stage.appendChild(p);
+}
+</script>
+</body>
+</html>

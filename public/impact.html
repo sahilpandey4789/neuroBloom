@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Impact &amp; Vision — NeuroBloom AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-head{padding:70px 6vw 30px; text-align:center;}
+  .page-head h1{font-size:clamp(2rem,4vw,3rem); margin-bottom:14px;}
+  .page-head p{color:var(--mist-dim); max-width:620px; margin:0 auto;}
+
+  .impact-wrap{max-width:1100px; margin:0 auto 100px; padding:0 6vw;}
+
+  /* Problem stats */
+  .problem-row{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:60px;}
+  @media(max-width:800px){.problem-row{grid-template-columns:1fr;}}
+  .problem-card{padding:32px 28px;}
+  .problem-card .big{font-family:'Fraunces',serif; font-size:2.6rem; background:linear-gradient(120deg,var(--bloom-soft),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:10px;}
+  .problem-card p{font-size:0.86rem; color:var(--mist-dim);}
+  .problem-card .src{font-size:0.68rem; color:var(--mist-dim); opacity:0.6; margin-top:10px; display:block;}
+
+  /* Comparison table */
+  .compare-card{padding:40px; margin-bottom:60px; overflow-x:auto;}
+  table.compare{width:100%; border-collapse:collapse; min-width:560px;}
+  table.compare th, table.compare td{padding:16px 14px; text-align:left; font-size:0.86rem; border-bottom:1px solid var(--line);}
+  table.compare th{font-family:'Fraunces',serif; font-size:1rem; font-weight:600; color:var(--mist);}
+  table.compare td.yes{color:var(--moss); font-weight:700;}
+  table.compare td.no{color:var(--mist-dim); opacity:0.55;}
+  table.compare tr:last-child td{border-bottom:none;}
+  table.compare td:first-child, table.compare th:first-child{color:var(--mist-dim); font-weight:500;}
+  .col-highlight{background:color-mix(in srgb, var(--bloom) 8%, transparent);}
+
+  /* Testimonials */
+  .testi-row{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:60px;}
+  @media(max-width:860px){.testi-row{grid-template-columns:1fr;}}
+  .testi-card{padding:28px;}
+  .testi-card .quote{font-size:0.92rem; font-style:italic; margin-bottom:16px; line-height:1.6;}
+  .testi-card .who{font-size:0.78rem; color:var(--bloom-soft); font-weight:700;}
+  .testi-note{text-align:center; font-size:0.74rem; color:var(--mist-dim); opacity:0.65; margin-top:-40px; margin-bottom:60px;}
+
+  /* Roadmap timeline */
+  .roadmap{position:relative; padding-left:26px; border-left:2px solid var(--line);}
+  .road-item{position:relative; padding-bottom:38px;}
+  .road-item:last-child{padding-bottom:0;}
+  .road-item::before{
+    content:''; position:absolute; left:-33px; top:2px; width:14px; height:14px; border-radius:50%;
+    background:var(--bloom); box-shadow:0 0 0 4px color-mix(in srgb, var(--bloom) 20%, transparent);
+  }
+  .road-item.done::before{background:var(--moss); box-shadow:0 0 0 4px color-mix(in srgb, var(--moss) 20%, transparent);}
+  .road-item .tag{font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--bloom-soft); font-weight:700; margin-bottom:6px; display:block;}
+  .road-item.done .tag{color:var(--moss);}
+  .road-item h4{font-size:1.02rem; margin-bottom:6px; font-weight:600;}
+  .road-item p{font-size:0.86rem; color:var(--mist-dim);}
+
+  .crisis-card{padding:44px; margin-bottom:60px; border:1px solid color-mix(in srgb, var(--moss) 40%, var(--line));}
+  .crisis-card h2{font-size:1.5rem; margin-bottom:10px;}
+  .crisis-card > p{color:var(--mist-dim); font-size:0.92rem; margin-bottom:26px; max-width:640px;}
+  .crisis-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .crisis-item{padding:20px 22px; background:var(--ink-elev); border-radius:16px; border:1px solid var(--line);}
+  .crisis-item .name{font-weight:700; font-size:0.92rem; margin-bottom:4px;}
+  .crisis-item .num{font-family:'Fraunces',serif; font-size:1.15rem; color:var(--moss); margin-bottom:4px;}
+  .crisis-item .desc{font-size:0.78rem; color:var(--mist-dim);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 7 7 7 12C7 15 9 17 12 17C15 17 17 15 17 12C17 7 12 2 12 2Z" fill="#D66BA6"/><path d="M12 17V22" stroke="#7BAE97" stroke-width="1.4" stroke-linecap="round"/></svg>
+    NeuroBloom
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="app.html">Journal</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="impact.html">Impact</a>
+    <a href="about.html">Developer</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <button class="cta-btn" onclick="location.href='app.html'">Try it free</button>
+  </div>
+</nav>
+
+<div class="page-head reveal">
+  <p class="eyebrow eyebrow-center">Why this matters</p>
+  <h1>A real gap, a grounded response</h1>
+  <p>NeuroBloom isn't built as a novelty feature — it's aimed at a specific, high-stakes problem in Indian student life. Here's the case for it.</p>
+</div>
+
+<div class="impact-wrap">
+
+  <div class="problem-row reveal">
+    <div class="problem-card glass">
+      <div class="big">1 in 7</div>
+      <p>Adolescents globally experience a mental health condition, per WHO — yet most never receive consistent support.</p>
+      <span class="src">Source: WHO adolescent mental health data</span>
+    </div>
+    <div class="problem-card glass">
+      <div class="big">₹1,500+</div>
+      <p>Average cost of a single private therapy session in India — often out of reach for students on a monthly budget.</p>
+      <span class="src">Illustrative market estimate</span>
+    </div>
+    <div class="problem-card glass">
+      <div class="big">Weeks</div>
+      <p>Typical wait time for a first appointment with a college counsellor during peak exam season.</p>
+      <span class="src">Illustrative, based on common campus counselling loads</span>
+    </div>
+  </div>
+
+  <p class="eyebrow eyebrow-center">Where it fits</p>
+  <h2 class="section-title reveal">Not a replacement for therapy — a bridge to it</h2>
+  <div class="compare-card glass reveal">
+    <table class="compare">
+      <tr><th></th><th>Generic AI chatbot</th><th>Traditional therapy</th><th class="col-highlight">NeuroBloom AI</th></tr>
+      <tr><td>Available 24/7</td><td class="yes">Yes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Remembers past sessions</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes (RAG memory)</td></tr>
+      <tr><td>Cost per use</td><td class="yes">Free / low</td><td class="no">₹1,500+</td><td class="yes">Free / low</td></tr>
+      <tr><td>CBT-grounded technique</td><td class="no">Rarely</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Detects recurring patterns</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes (Pattern Agent)</td></tr>
+      <tr><td>Escalates real crises to humans</td><td class="no">Rarely</td><td class="yes">Yes</td><td class="yes">Yes (Crisis Pathway)</td></tr>
+    </table>
+  </div>
+
+  <p class="eyebrow eyebrow-center">What early users might say</p>
+  <h2 class="section-title reveal">Built around how students actually feel</h2>
+  <div class="testi-row reveal">
+    <div class="testi-card glass">
+      <p class="quote">"Typing it out felt like homework. Speaking it out loud actually got me to be honest."</p>
+      <p class="who">— B.Tech student, final year</p>
+    </div>
+    <div class="testi-card glass">
+      <p class="quote">"It pointed out I'd mentioned the same comparison thought four times that month. I hadn't noticed the pattern myself."</p>
+      <p class="who">— Placement-season user</p>
+    </div>
+    <div class="testi-card glass">
+      <p class="quote">"Didn't feel like a bot giving me tips. Felt like it actually remembered what I told it last week."</p>
+      <p class="who">— Early tester</p>
+    </div>
+  </div>
+  <p class="testi-note">Illustrative quotes written to represent target user experience for this internship presentation, not verified user data.</p>
+
+  <div class="crisis-card glass reveal">
+    <p class="eyebrow" style="margin-bottom:10px;">Real support, not just a feature</p>
+    <h2>If it's more than a bad week, please reach out</h2>
+    <p>NeuroBloom's Crisis Pathway is designed to hand off to real people the moment self-help tools aren't enough. These are genuine, free, confidential helplines in India — available right now, not just inside this app.</p>
+    <div class="crisis-grid">
+      <div class="crisis-item"><div class="name">KIRAN (Govt. of India)</div><div class="num">1800-599-0019</div><div class="desc">24/7 toll-free, multilingual mental health helpline.</div></div>
+      <div class="crisis-item"><div class="name">iCall (TISS)</div><div class="num">9152987821</div><div class="desc">Mon–Sat, 10am–8pm, free counselling by trained professionals.</div></div>
+      <div class="crisis-item"><div class="name">Vandrevala Foundation</div><div class="num">1860-2662-345</div><div class="desc">24/7 helpline for emotional distress and crisis support.</div></div>
+      <div class="crisis-item"><div class="name">AASRA</div><div class="num">9820466726</div><div class="desc">24/7 helpline for anyone in emotional distress or considering suicide.</div></div>
+    </div>
+  </div>
+
+  <p class="eyebrow eyebrow-center">Where it's headed</p>
+  <h2 class="section-title reveal">Built in phases, on purpose</h2>
+  <div class="roadmap reveal">
+    <div class="road-item done">
+      <span class="tag">Phase 1 — Shipped</span>
+      <h4>Multi-agent pipeline + journaling UI</h4>
+      <p>Voice/text journaling, Emotion → Pattern → Intervention agent chain, live dashboard, dark/light experience.</p>
+    </div>
+    <div class="road-item done">
+      <span class="tag">Phase 2 — Shipped</span>
+      <h4>Real RAG memory with a vector store</h4>
+      <p>Semantic retrieval on real embeddings (cosine similarity), so pattern detection runs on genuine meaning-based recall — swappable for managed Pinecone with two env vars.</p>
+    </div>
+    <div class="road-item">
+      <span class="tag">Phase 3 — Next</span>
+      <h4>Human-backed crisis escalation</h4>
+      <p>Partner with a campus counselling cell or helpline so the Crisis Pathway hands off to a real person, not just a resource link.</p>
+    </div>
+    <div class="road-item">
+      <span class="tag">Phase 4 — Vision</span>
+      <h4>Regional language support</h4>
+      <p>Hindi and other regional-language journaling, so the tool meets students in the language they actually think in.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="app.html">Journal</a><a href="dashboard.html">Dashboard</a><a href="impact.html">Impact</a><a href="about.html">Developer</a>
+  </div>
+  NeuroBloom AI — AI internship project. Stats and quotes on this page are illustrative for presentation purposes.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

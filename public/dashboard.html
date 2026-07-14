@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — NeuroBloom AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-head{padding:70px 6vw 30px; text-align:center;}
+  .page-head h1{font-size:clamp(2rem,4vw,3rem); margin-bottom:14px;}
+  .page-head p{color:var(--mist-dim); max-width:560px; margin:0 auto;}
+
+  .dash-wrap{max-width:1100px; margin:0 auto 100px; padding:0 6vw;}
+  .stats-row{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:30px;}
+  @media(max-width:800px){.stats-row{grid-template-columns:1fr 1fr;}}
+  .stat{padding:26px; text-align:center;}
+  .stat .num{font-family:'Fraunces',serif; font-size:2.1rem; background:linear-gradient(120deg,var(--bloom-soft),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .stat .lbl{font-size:0.8rem; color:var(--mist-dim); margin-top:6px;}
+
+  .chart-card{padding:40px; margin-bottom:26px;}
+  .chart-card-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px; flex-wrap:wrap; gap:12px;}
+  .chart{display:flex; align-items:flex-end; gap:14px; height:200px; padding:0 4px 30px; position:relative;}
+  .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; position:relative;}
+  .bar{width:100%; border-radius:10px 10px 4px 4px; background:linear-gradient(180deg, var(--bloom-soft), var(--bloom-deep)); transition:height 1s cubic-bezier(.2,.8,.2,1);}
+  .bar-col .day{position:absolute; bottom:-26px; font-size:0.72rem; color:var(--mist-dim);}
+  .bar-col .val{font-size:0.72rem; color:var(--mist-dim); margin-bottom:8px;}
+  .empty-note{text-align:center; color:var(--mist-dim); font-size:0.86rem; padding:30px 10px;}
+
+  .heat-grid{display:grid; grid-template-columns:repeat(14,1fr); gap:6px;}
+  .heat-cell{aspect-ratio:1; border-radius:5px; background:var(--ink-elev); transition:transform .15s ease;}
+  .heat-cell:hover{transform:scale(1.25);}
+  .heat-legend{display:flex; align-items:center; gap:6px; margin-top:16px; font-size:0.72rem; color:var(--mist-dim);}
+  .heat-legend .sw{width:12px; height:12px; border-radius:3px;}
+
+  .history-list{display:flex; flex-direction:column; gap:12px;}
+  .history-item{padding:18px 22px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;}
+  .history-item .h-left{display:flex; align-items:center; gap:14px;}
+  .h-mood{width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; background:var(--ink-elev);}
+  .h-text{font-size:0.88rem;}
+  .h-date{font-size:0.75rem; color:var(--mist-dim);}
+  .h-tag{font-size:0.72rem; padding:5px 12px; border-radius:100px; border:1px solid var(--line); color:var(--mist-dim);}
+
+  .reflect-card{padding:40px; margin-bottom:26px; background:linear-gradient(135deg, color-mix(in srgb, var(--bloom) 12%, var(--ink-soft)), var(--ink-soft));}
+  .reflect-head{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:14px;}
+  .reflect-theme{display:inline-block; font-size:0.72rem; padding:6px 14px; border-radius:100px; background:var(--bloom); color:#fff; font-weight:700; margin-bottom:14px;}
+  .reflect-text{font-size:1.02rem; line-height:1.8; font-family:'Fraunces',serif; font-style:italic;}
+  .reflect-loading{color:var(--mist-dim); font-size:0.9rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 7 7 7 12C7 15 9 17 12 17C15 17 17 15 17 12C17 7 12 2 12 2Z" fill="#D66BA6"/><path d="M12 17V22" stroke="#7BAE97" stroke-width="1.4" stroke-linecap="round"/></svg>
+    NeuroBloom
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="app.html">Journal</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="impact.html">Impact</a>
+    <a href="about.html">Developer</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <button class="cta-btn" onclick="location.href='app.html'">New entry</button>
+  </div>
+</nav>
+
+<div class="page-head reveal">
+  <p class="eyebrow eyebrow-center">Your real progress</p>
+  <h1>Patterns only show up over time</h1>
+  <p>This data is pulled live from your actual saved journal entries — write a few entries in the Journal to see it fill in.</p>
+</div>
+
+<div class="dash-wrap">
+  <div class="stats-row reveal" id="statsRow">
+    <div class="stat glass"><div class="num" id="statStreak">–</div><div class="lbl">Day journaling streak</div></div>
+    <div class="stat glass"><div class="num" id="statMood">–</div><div class="lbl">Mood change, recent vs earliest</div></div>
+    <div class="stat glass"><div class="num" id="statCbt">–</div><div class="lbl">CBT exercises completed</div></div>
+    <div class="stat glass"><div class="num" id="statTotal">–</div><div class="lbl">Total entries logged</div></div>
+  </div>
+
+  <div class="reflect-card glass reveal">
+    <div class="reflect-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">Generative, not templated</div>
+        <div style="font-family:'Fraunces',serif; font-size:1.3rem;">Your week, in one story</div>
+      </div>
+      <button class="cta-btn" id="reflectBtn">✨ Generate my week's story</button>
+    </div>
+    <div id="reflectBody"><p class="reflect-loading">Writes a fresh narrative from your actual entries — not a fixed template. Click to generate.</p></div>
+  </div>
+
+  <div class="chart-card glass reveal">
+    <div class="chart-card-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">Last 7 scored entries</div>
+        <div style="font-family:'Fraunces',serif; font-size:1.3rem;">Emotional baseline over time</div>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div>
+  </div>
+
+  <div class="chart-card glass reveal">
+    <div class="chart-card-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">Last 42 days</div>
+        <div style="font-family:'Fraunces',serif; font-size:1.2rem;">Journaling consistency</div>
+      </div>
+    </div>
+    <div class="heat-grid" id="heatGrid"></div>
+    <div class="heat-legend">
+      <span>Low</span>
+      <span class="sw" style="background:var(--ink-elev);"></span>
+      <span class="sw" style="background:color-mix(in srgb, var(--bloom-soft) 50%, var(--ink-elev));"></span>
+      <span class="sw" style="background:var(--bloom);"></span>
+      <span>High</span>
+    </div>
+  </div>
+
+  <div class="chart-card glass reveal">
+    <div class="chart-card-head">
+      <div style="font-family:'Fraunces',serif; font-size:1.2rem;">Recent entries</div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="app.html">Journal</a><a href="dashboard.html">Dashboard</a><a href="impact.html">Impact</a><a href="about.html">Developer</a>
+  </div>
+  NeuroBloom AI — AI internship project built by Sahil. Data shown here is your real saved entries.
+</footer>
+
+<script src="app.js"></script>
+<script>
+const moodEmoji = { anxious:'😰', low:'😔', frustrated:'😤', okay:'🙂' };
+
+async function loadDashboard(){
+  try{
+    const [statsRes, entriesRes] = await Promise.all([
+      fetch('/api/stats'), fetch('/api/entries?limit=8')
+    ]);
+    const stats = await statsRes.json();
+    const entries = await entriesRes.json();
+
+    document.getElementById('statStreak').textContent = stats.streak;
+    document.getElementById('statMood').textContent = (stats.moodImprovementPct>=0?'+':'') + stats.moodImprovementPct + '%';
+    document.getElementById('statCbt').textContent = stats.cbtCompleted;
+    document.getElementById('statTotal').textContent = stats.totalEntries;
+
+    // Bar chart
+    const chart = document.getElementById('chart');
+    if(stats.last7.length === 0){
+      chart.innerHTML = '<p class="empty-note">No scored entries yet — write your first journal entry to see this fill in.</p>';
+    } else {
+      stats.last7.forEach((pt,i)=>{
+        const col = document.createElement('div'); col.className='bar-col';
+        const day = new Date(pt.date).toLocaleDateString('en-US',{weekday:'short'});
+        col.innerHTML = `<span class="val">${pt.v/10}</span><div class="bar" style="height:0%"></div><span class="day">${day}</span>`;
+        chart.appendChild(col);
+        setTimeout(()=>{ col.querySelector('.bar').style.height = pt.v+'%'; }, 150 + i*100);
+      });
+    }
+
+    // Heatmap
+    const heatGrid = document.getElementById('heatGrid');
+    stats.heat.forEach((day,i)=>{
+      const cell = document.createElement('div'); cell.className='heat-cell';
+      cell.title = `${day.date}: ${day.count} ${day.count===1?'entry':'entries'}`;
+      let bg = 'var(--ink-elev)';
+      if(day.count >= 3) bg = 'var(--bloom)';
+      else if(day.count === 2) bg = 'color-mix(in srgb, var(--bloom-soft) 75%, var(--ink-elev))';
+      else if(day.count === 1) bg = 'color-mix(in srgb, var(--bloom-soft) 40%, var(--ink-elev))';
+      cell.style.opacity = '0';
+      heatGrid.appendChild(cell);
+      setTimeout(()=>{ cell.style.background = bg; cell.style.opacity = '1'; cell.style.transition='opacity .3s ease'; }, i*15);
+    });
+
+    // History list
+    const list = document.getElementById('historyList');
+    if(entries.length === 0){
+      list.innerHTML = '<p class="empty-note">No entries yet. <a href="app.html" style="color:var(--bloom-soft);">Write your first one →</a></p>';
+    } else {
+      entries.forEach(e=>{
+        const row = document.createElement('div'); row.className='history-item';
+        row.innerHTML = `
+          <div class="h-left">
+            <div class="h-mood">${moodEmoji[e.mood] || '📝'}</div>
+            <div>
+              <div class="h-text">${e.text.length>90 ? e.text.slice(0,90)+'…' : e.text}</div>
+              <div class="h-date">${new Date(e.createdAt).toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="h-tag">${e.emotionLabel || '—'}</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+  }catch(err){
+    console.error(err);
+    document.getElementById('historyList').innerHTML = '<p class="empty-note">Could not load dashboard data. Is the server running?</p>';
+  }
+}
+loadDashboard();
+
+const reflectBtn = document.getElementById('reflectBtn');
+const reflectBody = document.getElementById('reflectBody');
+reflectBtn.addEventListener('click', async ()=>{
+  reflectBtn.disabled = true;
+  reflectBtn.textContent = 'Writing…';
+  reflectBody.innerHTML = '<p class="reflect-loading">AI is reading through your recent entries…</p>';
+  try{
+    const res = await fetch('/api/reflection');
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || 'Could not generate reflection.');
+    reflectBody.innerHTML = (data.theme ? `<span class="reflect-theme">${data.theme}</span><br>` : '') + `<p class="reflect-text">${data.narrative}</p>`;
+  }catch(err){
+    reflectBody.innerHTML = `<p class="reflect-loading">⚠️ ${err.message}</p>`;
+  }
+  reflectBtn.disabled = false;
+  reflectBtn.textContent = '✨ Generate my week\'s story';
+});
+</script>
+</body>
+</html>

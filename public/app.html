@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Journal — NeuroBloom AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-head{padding:70px 6vw 30px; text-align:center;}
+  .page-head h1{font-size:clamp(2rem,4vw,3rem); margin-bottom:14px;}
+  .page-head p{color:var(--mist-dim); max-width:560px; margin:0 auto;}
+
+  .demo-wrap{max-width:1000px; margin:0 auto 100px; padding:0 6vw;}
+  .demo-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media(max-width:860px){.demo-grid{grid-template-columns:1fr;}}
+  .panel{padding:30px;}
+  .panel h3{font-size:0.95rem; margin-bottom:16px; font-weight:700; display:flex; align-items:center; gap:8px;}
+  textarea{
+    width:100%; min-height:160px; background:var(--ink-elev); border:1px solid var(--line);
+    border-radius:14px; padding:16px; color:var(--mist); font-family:'Inter',sans-serif; font-size:0.95rem;
+    resize:vertical;
+  }
+  textarea:focus{outline:none; border-color:var(--bloom-soft);}
+  .mic-row{display:flex; gap:10px; margin-top:16px; align-items:center;}
+  .mic-btn{
+    width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--ink-elev);
+    color:var(--mist); cursor:pointer; font-size:1.15rem; display:flex; align-items:center; justify-content:center; transition:.2s;
+  }
+  .mic-btn.listening{background:var(--bloom); border-color:var(--bloom); box-shadow:0 0 0 6px rgba(214,107,166,0.2);}
+  .mood-chips{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+  .chip{
+    padding:6px 14px; border-radius:100px; border:1px solid var(--line); font-size:0.78rem; cursor:pointer;
+    background:var(--ink-elev); transition:.2s;
+  }
+  .chip.selected{background:var(--bloom); border-color:var(--bloom); color:#fff;}
+
+  .agent-log{min-height:320px; display:flex; flex-direction:column; gap:14px;}
+  .agent-card{
+    background:var(--ink-elev); border:1px solid var(--line); border-radius:16px; padding:18px 20px;
+    opacity:0; transform:translateY(10px); animation:rise .5s ease forwards;
+  }
+  .agent-card.crisis{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 10%, var(--ink-elev));}
+  @keyframes rise{to{opacity:1; transform:translateY(0);}}
+  .agent-card .tag{font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--moss); font-weight:700; margin-bottom:8px; display:block;}
+  .agent-card p{font-size:0.92rem; color:var(--mist);}
+  .placeholder-log{color:var(--mist-dim); font-size:0.9rem; padding:30px 10px; text-align:center;}
+  .loader-dots span{display:inline-block; width:6px; height:6px; background:var(--bloom-soft); border-radius:50%; margin-right:4px; animation:blink 1.2s infinite ease-in-out;}
+  .loader-dots span:nth-child(2){animation-delay:.15s;} .loader-dots span:nth-child(3){animation-delay:.3s;}
+  @keyframes blink{0%,80%,100%{opacity:0.2;} 40%{opacity:1;}}
+  .error-box{background:color-mix(in srgb, #d9534f 14%, var(--ink-elev)); border:1px solid #d9534f; border-radius:14px; padding:16px 18px; font-size:0.86rem;}
+
+  html{transition: filter 1.2s ease;}
+  .companion-card{
+    margin-top:6px; padding:22px 24px; border-radius:16px;
+    background:linear-gradient(135deg, color-mix(in srgb, var(--bloom) 14%, var(--ink-elev)), var(--ink-elev));
+    border:1px solid var(--bloom-soft);
+  }
+  .companion-card .tag{font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--bloom-soft); font-weight:700; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;}
+  .companion-text{font-size:0.98rem; font-style:italic; line-height:1.7; min-height:1.7em;}
+  .companion-text .cursor{display:inline-block; width:2px; height:1em; background:var(--bloom-soft); margin-left:2px; vertical-align:middle; animation:blinkCursor .8s infinite;}
+  @keyframes blinkCursor{50%{opacity:0;}}
+  .listen-btn{
+    background:none; border:1px solid var(--line); color:var(--mist-dim); font-size:0.72rem; padding:5px 12px;
+    border-radius:100px; cursor:pointer; transition:.2s; white-space:nowrap;
+  }
+  .listen-btn:hover{border-color:var(--bloom-soft); color:var(--bloom-soft);}
+  .listen-btn.speaking{background:var(--bloom); color:#fff; border-color:var(--bloom);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 7 7 7 12C7 15 9 17 12 17C15 17 17 15 17 12C17 7 12 2 12 2Z" fill="#D66BA6"/><path d="M12 17V22" stroke="#7BAE97" stroke-width="1.4" stroke-linecap="round"/></svg>
+    NeuroBloom
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="app.html">Journal</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="impact.html">Impact</a>
+    <a href="about.html">Developer</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <button class="cta-btn" onclick="location.href='dashboard.html'">View dashboard</button>
+  </div>
+</nav>
+
+<div class="page-head reveal">
+  <p class="eyebrow eyebrow-center">Live &amp; real</p>
+  <h1>Write or speak an entry</h1>
+  <p>This calls the real backend — actual Groq/Llama 3.3 70B calls run the Emotion, Pattern, and Intervention agents live, and your entry is saved.</p>
+</div>
+
+<div class="demo-wrap">
+  <div class="demo-grid">
+    <div class="panel glass reveal">
+      <h3>✍️ Your entry</h3>
+      <textarea id="journalInput">Exams are close and I can't focus, I keep comparing myself to my classmates and feeling behind.</textarea>
+      <div class="mood-chips" id="moodChips">
+        <div class="chip" data-mood="anxious">😰 Anxious</div>
+        <div class="chip" data-mood="low">😔 Low</div>
+        <div class="chip" data-mood="frustrated">😤 Frustrated</div>
+        <div class="chip" data-mood="okay">🙂 Okay</div>
+      </div>
+      <div class="mic-row">
+        <button class="mic-btn" id="micBtn" title="Voice input">🎤</button>
+        <button class="cta-btn" id="analyzeBtn" style="flex:1;">Analyze entry</button>
+      </div>
+    </div>
+    <div class="panel glass reveal">
+      <h3>🧬 Agent pipeline output</h3>
+      <div class="agent-log" id="agentLog">
+        <p class="placeholder-log">Your agent pipeline output will appear here — real retrieval, emotion read, pattern match, and a grounded next step.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="app.html">Journal</a><a href="dashboard.html">Dashboard</a><a href="impact.html">Impact</a><a href="about.html">Developer</a>
+  </div>
+  NeuroBloom AI — built by Sahil. Every entry runs through a real AI pipeline and is saved to your account.
+</footer>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+<script>
+const socket = io();
+let selectedMood = null;
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+    chip.classList.add('selected');
+    selectedMood = chip.dataset.mood;
+  });
+});
+
+const analyzeBtn = document.getElementById('analyzeBtn');
+const journalInput = document.getElementById('journalInput');
+const agentLog = document.getElementById('agentLog');
+
+function addCard(tag, html, isCrisis=false){
+  const card = document.createElement('div');
+  card.className = 'agent-card' + (isCrisis ? ' crisis' : '');
+  card.innerHTML = `<span class="tag">${tag}</span><div class="loader-dots"><span></span><span></span><span></span></div>`;
+  agentLog.appendChild(card);
+  return card;
+}
+
+async function runPipeline(){
+  const text = journalInput.value.trim();
+  if(!text) return;
+  agentLog.innerHTML = '';
+  analyzeBtn.disabled = true;
+  analyzeBtn.textContent = 'Thinking…';
+  document.documentElement.style.filter = 'none';
+
+  const retrievalCard = addCard('Semantic Retrieval (Vector RAG)');
+  const emotionCard = addCard('Emotion Agent');
+  const patternCard = addCard('Pattern Agent');
+  const interventionCard = addCard('Intervention Agent');
+
+  try{
+    const res = await fetch('/api/journal', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ text, mood: selectedMood })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || 'Something went wrong.');
+
+    const topMatch = data.retrieval.matches?.[0];
+    retrievalCard.innerHTML = `<span class="tag">Semantic Retrieval (Vector RAG)</span><p>Found <b>${data.retrieval.count}</b> related past ${data.retrieval.count===1?'entry':'entries'} by <b>meaning</b> (cosine similarity on real embeddings)${topMatch ? `, top match similarity <b>${topMatch.score?.toFixed(2)}</b>` : ''}.</p>`;
+    emotionCard.innerHTML = `<span class="tag">Emotion Agent</span><p><b>${data.emotion.label}</b> — ${data.emotion.tone} (mood score ${data.emotion.moodScore}/10)</p>`;
+    patternCard.innerHTML = `<span class="tag">Pattern Agent</span><p>${data.pattern.note}</p>`;
+    interventionCard.className = 'agent-card' + (data.intervention.isCrisis ? ' crisis' : '');
+    interventionCard.innerHTML = `<span class="tag">Intervention Agent</span><p>${data.intervention.suggestion}</p>`;
+
+    // Mood-reactive ambience: subtly hue-shift the whole page based on the
+    // detected mood score — a low score cools the palette, a high score warms it.
+    const hue = Math.round((data.emotion.moodScore - 5.5) * 6);
+    document.documentElement.style.filter = `hue-rotate(${hue}deg) saturate(${1 + Math.abs(hue)/200})`;
+
+    // Live streaming companion reply
+    const companionCard = document.createElement('div');
+    companionCard.className = 'companion-card';
+    companionCard.innerHTML = `<div class="tag"><span>🌸 Companion says</span><button class="listen-btn" id="listenBtn" style="display:none;">🔊 Listen</button></div><div class="companion-text" id="companionText"><span class="cursor"></span></div>`;
+    agentLog.appendChild(companionCard);
+    const companionTextEl = companionCard.querySelector('#companionText');
+    let fullReply = '';
+
+    const streamStart = () => new Promise((resolve, reject) => {
+      const onChunk = (chunk) => {
+        fullReply += chunk;
+        companionTextEl.innerHTML = fullReply + '<span class="cursor"></span>';
+      };
+      const onDone = () => { cleanup(); resolve(); };
+      const onError = (err) => { cleanup(); reject(new Error(err.error || 'Companion stream failed.')); };
+      function cleanup(){
+        socket.off('companion:chunk', onChunk);
+        socket.off('companion:done', onDone);
+        socket.off('companion:error', onError);
+      }
+      socket.on('companion:chunk', onChunk);
+      socket.on('companion:done', onDone);
+      socket.on('companion:error', onError);
+      socket.emit('companion:start', { text, emotion: data.emotion, pattern: data.pattern, intervention: data.intervention });
+    });
+    await streamStart();
+    companionTextEl.textContent = fullReply;
+
+    const listenBtn = companionCard.querySelector('#listenBtn');
+    if('speechSynthesis' in window && fullReply){
+      listenBtn.style.display = 'inline-block';
+      listenBtn.addEventListener('click', ()=>{
+        if(speechSynthesis.speaking){ speechSynthesis.cancel(); listenBtn.classList.remove('speaking'); listenBtn.textContent = '🔊 Listen'; return; }
+        const utter = new SpeechSynthesisUtterance(fullReply);
+        utter.rate = 0.95; utter.pitch = 1.05;
+        utter.onend = ()=>{ listenBtn.classList.remove('speaking'); listenBtn.textContent = '🔊 Listen'; };
+        listenBtn.classList.add('speaking'); listenBtn.textContent = '⏸ Stop';
+        speechSynthesis.speak(utter);
+      });
+    }
+  }catch(err){
+    agentLog.innerHTML = `<div class="error-box">⚠️ ${err.message}<br><br>Check that <code>GROQ_API_KEY</code> is set in your <code>.env</code> file and the server was restarted. See README.md.</div>`;
+  }
+
+  analyzeBtn.disabled = false;
+  analyzeBtn.textContent = 'Analyze entry';
+}
+analyzeBtn.addEventListener('click', runPipeline);
+
+const micBtn = document.getElementById('micBtn');
+let mediaRecorder, audioChunks = [], micStream;
+
+async function startRecording(){
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  audioChunks = [];
+  mediaRecorder = new MediaRecorder(micStream);
+  mediaRecorder.ondataavailable = (e) => { if(e.data.size > 0) audioChunks.push(e.data); };
+  mediaRecorder.onstop = async () => {
+    micBtn.classList.remove('listening');
+    micBtn.textContent = '🎤';
+    micStream.getTracks().forEach(t => t.stop());
+
+    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+    const formData = new FormData();
+    formData.append('audio', blob, 'entry.webm');
+
+    const originalPlaceholder = journalInput.placeholder;
+    journalInput.placeholder = 'Transcribing with Whisper (whisper-large-v3)…';
+    micBtn.disabled = true;
+    try {
+      const res = await fetch('/api/transcribe', { method: 'POST', body: formData });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error || 'Transcription failed.');
+      journalInput.value = (journalInput.value ? journalInput.value + ' ' : '') + data.text;
+    } catch(err){
+      alert('Voice transcription failed: ' + err.message);
+    }
+    journalInput.placeholder = originalPlaceholder;
+    micBtn.disabled = false;
+  };
+  mediaRecorder.start();
+  micBtn.classList.add('listening');
+  micBtn.textContent = '⏹ Stop';
+}
+
+if(navigator.mediaDevices && window.MediaRecorder){
+  micBtn.addEventListener('click', () => {
+    if(mediaRecorder && mediaRecorder.state === 'recording'){
+      mediaRecorder.stop();
+    } else {
+      startRecording().catch(err => alert('Mic access failed: ' + err.message));
+    }
+  });
+} else {
+  micBtn.addEventListener('click', () => alert("Voice recording isn't supported in this browser — try Chrome, or just type your entry."));
+}
+</script>
+</body>
+</html>

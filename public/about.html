@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Developer — NeuroBloom AI</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-head{padding:70px 6vw 30px; text-align:center;}
+  .page-head h1{font-size:clamp(2rem,4vw,3rem); margin-bottom:14px;}
+  .page-head p{color:var(--mist-dim); max-width:560px; margin:0 auto;}
+
+  .dev-wrap{max-width:900px; margin:0 auto 100px; padding:0 6vw;}
+  .dev-card{padding:50px; display:flex; gap:36px; align-items:flex-start; flex-wrap:wrap; margin-bottom:26px;}
+  .dev-avatar{
+    width:96px; height:96px; border-radius:28px; flex-shrink:0;
+    background:linear-gradient(135deg, var(--bloom), var(--moss));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:2rem; color:#fff; font-weight:600;
+    box-shadow:0 16px 40px rgba(214,107,166,0.3);
+  }
+  .dev-info{flex:1; min-width:260px;}
+  .dev-info h2{font-size:1.7rem; margin-bottom:4px;}
+  .dev-role{color:var(--bloom-soft); font-size:0.88rem; font-weight:700; margin-bottom:16px;}
+  .dev-bio{font-size:0.95rem; color:var(--mist-dim); margin-bottom:22px; line-height:1.7;}
+  .dev-tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .dev-tags span{font-size:0.78rem; padding:7px 14px; border-radius:100px; border:1px solid var(--line); color:var(--mist); background:var(--ink-elev);}
+
+  .role-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;}
+  .role-card{padding:26px;}
+  .role-card .icon{font-size:1.3rem; margin-bottom:12px; display:block;}
+  .role-card h4{font-size:0.95rem; margin-bottom:8px; font-weight:700;}
+  .role-card p{font-size:0.85rem; color:var(--mist-dim);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 7 7 7 12C7 15 9 17 12 17C15 17 17 15 17 12C17 7 12 2 12 2Z" fill="#D66BA6"/><path d="M12 17V22" stroke="#7BAE97" stroke-width="1.4" stroke-linecap="round"/></svg>
+    NeuroBloom
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="app.html">Journal</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="impact.html">Impact</a>
+    <a href="about.html">Developer</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    <button class="cta-btn" onclick="location.href='app.html'">Try it free</button>
+  </div>
+</nav>
+
+<div class="page-head reveal">
+  <p class="eyebrow eyebrow-center">Who built this</p>
+  <h1>The person behind the bloom</h1>
+</div>
+
+<div class="dev-wrap">
+  <div class="dev-card glass reveal">
+    <div class="dev-avatar">S</div>
+    <div class="dev-info">
+      <h2>Sahil</h2>
+      <p class="dev-role">AI Intern &amp; Full-Stack Developer</p>
+      <p class="dev-bio">Designed and built NeuroBloom AI end-to-end — from the multi-agent pipeline architecture (emotion → pattern → intervention) to the React-style frontend and Node.js backend. Focused on making AI feel less like a chatbot and more like a genuine, memory-aware companion, built specifically for the pressures students in India actually face.</p>
+      <div class="dev-tags">
+        <span>React</span><span>Node.js</span><span>Express</span><span>LangChain.js</span><span>Groq</span><span>Vector DB / RAG</span><span>Socket.io</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-grid reveal">
+    <div class="role-card glass"><span class="icon">🧭</span><h4>System Design</h4><p>Architected the multi-agent pipeline and retrieval flow from scratch.</p></div>
+    <div class="role-card glass"><span class="icon">🎨</span><h4>Frontend</h4><p>Built the full journaling UI, dashboard, and interaction design.</p></div>
+    <div class="role-card glass"><span class="icon">🛠️</span><h4>Backend</h4><p>Implemented the Node.js/Express API, agent orchestration, and vector store.</p></div>
+    <div class="role-card glass"><span class="icon">💡</span><h4>Product Thinking</h4><p>Framed the problem around a real, high-stakes gap in student mental health support.</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="app.html">Journal</a><a href="dashboard.html">Dashboard</a><a href="impact.html">Impact</a>
+    <a href="about.html">Developer</a>
+  </div>
+  NeuroBloom AI — Built by Sahil.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+S
